@@ -4,6 +4,21 @@ How much nitrous oxide (N₂O) do Bavaria's municipal wastewater treatment plant
 
 This project estimates Bavaria-wide N₂O emissions using the LfU register of 2,137 municipal treatment plants and their design capacities. For each plant, design capacity in population equivalents is converted to an annual nitrogen load using 11 g N per PE per day (DWA-A 131), then multiplied by one of four published N₂O emission factors: the Danish standard method (0.32%), sensor measurements at Marselisborg, Aarhus (0.73%), a newer Danish EPA factor (0.84%) and the IPCC 2019 Refinement default (1.6%); see [wwtp-carbon-footprint](https://github.com/ieaeayaz-ux/wwtp-carbon-footprint) for how these factors were derived and tested. The resulting N₂O-N is converted to N₂O using the 44/28 molar-mass ratio and expressed as CO₂-equivalents using the IPCC AR6 100-year global-warming potential of 273.
 
+## Data
+
+| Data | Source | Licence | Use |
+|---|---|---|---|
+| Municipal wastewater treatment plants (2,137 plants, design capacity `ausbaugr` in PE) | Bayerisches Landesamt für Umwelt (LfU), Kommunale Kläranlagen, download service | CC BY 4.0 | nitrogen load per plant |
+| N₂O emission factors | DANVA (2012); Faragò et al. (2022) supplementary data for Marselisborg; Danish EPA; IPCC 2019 Refinement, Vol. 5 Ch. 6 | as published | four factor scenarios |
+| Nitrogen load per PE | DWA-A 131 (11 g N per PE per day) | standard | PE to nitrogen load |
+| Global warming potential of N₂O | IPCC AR6, 100-year (273) | as published | N₂O to CO₂e |
+| Actual entering loads (planned) | EEA, UWWTD data call 2023 | CC BY 4.0 | replaces design capacity for plants of 2,000 PE or more |
+
+The LfU register is not stored in this repository (`data/raw/` is excluded); download it from the LfU and place it in `data/raw/klaeranlagen_epsg25832_shp/`. Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de.
+
+
+
+
 ## First result
 
 Using design capacity, the estimated Bavarian total ranges from about 153 kt CO₂e per year with the DANVA 2012 factor (0.32%) to about 764 kt CO₂e per year with the IPCC 2019 default factor (1.6%). That is a fivefold difference arising solely from the choice of emission factor, before considering differences between plants, operating conditions, or measurement campaigns. The Marselisborg measured factor (0.73%) and the newer Danish factor (0.84%) produce intermediate estimates (349 and 401 kt CO₂e per year).
