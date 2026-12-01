@@ -21,8 +21,13 @@ The LfU register is not stored in this repository (`data/raw/` is excluded); dow
 
 ## First result
 
+
+![N2O estimate for Bavaria by emission factor](figures/n2o_bavaria_factors.png)
+
 Using design capacity, the estimated Bavarian total ranges from about 153 kt CO₂e per year with the DANVA 2012 factor (0.32%) to about 764 kt CO₂e per year with the IPCC 2019 default factor (1.6%). That is a fivefold difference arising solely from the choice of emission factor, before considering differences between plants, operating conditions, or measurement campaigns. The Marselisborg measured factor (0.73%) and the newer Danish factor (0.84%) produce intermediate estimates (349 and 401 kt CO₂e per year).
 
 As a plausibility check, a population-based share of Germany's N₂O emissions from municipal wastewater treatment suggests roughly 75–80 kt CO₂e per year for Bavaria (provisional: based on about 936 kt CO₂e of total municipal wastewater emissions in Germany in 2019, of which about half is N₂O; to be replaced by the value from the national inventory). Our lowest design-capacity estimate, 153 kt CO₂e per year, is about twice that reference. This is consistent with the use of design capacity rather than actual influent load: Bavaria's design capacity is about 27.7 million PE, whereas its population is roughly 13 million, so design capacity is an upper bound on the nitrogen actually treated.
 
 Roughly halving the 153 kt estimate brings it close to the inventory-based share, indicating that the calculation chain is internally consistent and that the main current uncertainty is the input load, not the arithmetic. The result is therefore twofold: if inventory assumptions are broadly correct, the IPCC default factor may overstate Bavarian N₂O emissions by about a factor of five; if plant-level measured factors such as Marselisborg's are more representative, the inventory may understate emissions by about a factor of two. Plant-level N₂O measurement is needed to distinguish between these possibilities.# wwtp-n2o-bavaria
+
+The nitrogen load is concentrated in a few large plants: the 10 largest of 2,137 plants carry 28% of the Bavarian nitrogen load, the 50 largest 53% and the 100 largest 64%. Plant-level N₂O measurement at about 50 plants would therefore cover more than half of the load, which would narrow the factor range for most of the Bavarian total.
