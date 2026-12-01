@@ -1,6 +1,6 @@
 import geopandas as gpd
 # 1. Load plant data
-data/raw/klaeranlagen_epsg25832_shp/<name>.shp
+data/raw/klaeranlagen_epsg25832_shp/<klaeranlagen_epsg25832>.shp
     ["betr_nr", "betr_name", "ausbaugr"]
 ].rename(columns={"ausbaugr": "pe"})
 
