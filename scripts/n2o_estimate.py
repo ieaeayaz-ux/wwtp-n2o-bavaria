@@ -1,3 +1,4 @@
+import geopandas as gpd
 # 1. Load plant data
 gdf = gpd.read_file("data/raw/klaeranlagen_epsg25832.shp")[
     ["betr_nr", "betr_name", "ausbaugr"]
