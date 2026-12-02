@@ -11,9 +11,10 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
-REFERENCE_KT = (75, 80)  # population share of Germany's inventory value (provisional, see README)
+REFERENCE_KT = 161  # Bavarian plants, inventory method: population share of UBA NIR 2026, p. 832
 LABELS = {
     "DANVA_2012": "Danish standard method\n(0.32%)",
+     "Germany_NIR_2026": "German inventory factor\n(0.555%)",
     "Marselisborg_measured": "Marselisborg, measured\n(0.73%)",
     "Danish_EPA": "Danish EPA\n(0.84%)",
     "IPCC_2019": "IPCC 2019 default\n(1.6%)",
@@ -43,9 +44,9 @@ def main():
         ax.text(v + 10, yi, f"{v:,.0f} kt", va="center", fontsize=10, color=TEXT)
     ax.set_yticks(list(y), [LABELS.get(f, f) for f in totals["factor"]], fontsize=9.5, color=TEXT)
 
-    ax.axvspan(*REFERENCE_KT, color=REF, alpha=0.4, zorder=1, lw=0)
-    ax.text(REFERENCE_KT[1] + 6, len(totals) - 0.45,
-            "Inventory-based reference for Bavaria\n(about 75 to 80 kt, provisional)",
+       ax.axvline(REFERENCE_KT, color=REF, lw=1.5, ls="--", zorder=3)
+    ax.text(REFERENCE_KT + 6, len(totals) - 0.45,
+            "Inventory method, Bavarian plants\n(about 161 kt, UBA 2026)",
             fontsize=8.5, color=REF, va="bottom")
 
     ax.set_xlabel("kt CO₂e per year (design capacity, upper bound)", color=TEXT_SECONDARY, fontsize=9.5)
@@ -63,7 +64,7 @@ def main():
     fig.text(0.03, 0.895, "The choice of emission factor alone changes the estimate fivefold.",
              ha="left", fontsize=10, color=TEXT_SECONDARY)
     fig.text(0.03, 0.02, "Plant capacities: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de (CC BY 4.0). "
-             "11 g N/PE/d (DWA-A 131), GWP N₂O 273 (IPCC AR6).",
+             "11 g N/PE/d (DWA-A 131), GWP N₂O 273 (IPCC AR6). Reference: UBA National Inventory Report 2026.",
              ha="left", fontsize=7, color=TEXT_SECONDARY)
     fig.subplots_adjust(left=0.24, right=0.97, top=0.82, bottom=0.17)
 
