@@ -23,7 +23,7 @@ GWP_N2O = 273            # IPCC AR6, 100-year
 # Share of influent N emitted as N2O-N
 FACTORS = {
     "DANVA_2012": 0.0032,             # Danish standard method (implied, Marselisborg)
-    "Germany NIR 2026 (implied)": 0.00555,  # 35 g N2O/person/yr ÷ (44/28) ÷ 4,015 g N/PE/yr; UBA NIR 2026, sec. 7.5.1.3.2, p. 832
+    "Germany_NIR_2026": 0.00555,  # 35 g N2O/person/yr ÷ (44/28) ÷ 4,015 g N/PE/yr; UBA NIR 2026, sec. 7.5.1.3.2, p. 832
     "Marselisborg_measured": 0.0073,  # sensor measurements, Marselisborg 2019
     "Danish_EPA": 0.0084,             # load-weighted mean of five Danish plants
     "IPCC_2019": 0.016,               # IPCC 2019 Refinement default
